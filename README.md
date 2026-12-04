@@ -256,6 +256,8 @@ i.e Cadence IES command for compile: ncverilog +access+rwc -compile filename.v
 Left side select the file and in Tools: launch verilog compiler with current selection will get enable. Click it to compile the code
 
 Worklib is the directory where all the compiled codes are stored while Snapshot will have output of elaboration which in turn goes for simulation
+<img width="1600" height="900" alt="WhatsApp Image 2026-11-11 at 12 42 44 PM" src="https://github.com/user-attachments/assets/a3897908-62a4-44b7-b1a2-73fb59d714fc" />
+
 
 #### Fig 4: Compiled database in WorkLib
 After compilation, it will come under worklib. You can see on the right side window
@@ -301,8 +303,10 @@ Simulations allow dumping design and test bench signals into a waveform
 Steps for simulation – Run the simulation command with simulator options
 
 #### Fig 6: Design Browser window for simulation
+<img width="1600" height="900" alt="WhatsApp Image 2026-11-11 at 12 42 44 PM (1)" src="https://github.com/user-attachments/assets/2be8b933-41d7-4971-a700-c96b8ef99847" />
 
 #### Fig 7: Simulation Waveform Window
+<img width="1600" height="900" alt="WhatsApp Image 2026-11-11 at 12 42 44 PM (3)" src="https://github.com/user-attachments/assets/9829b7f9-4770-42d2-bd13-70d1e3e765f8" />
 
 Synthesis requires three files as follows,
 
@@ -325,12 +329,16 @@ The Liberty files are present in the library path,
 • Genus Script file with .tcl file Extension commands are executed one by one to synthesize the netlist. Or use source run.tcl command in the terminal window to view the netlist, and a log file will be created in the working folder.
 
 #### Fig 8: Synthesis RTL Schematic using case and ifelseif construct
+<img width="1600" height="900" alt="WhatsApp Image 2026-11-11 at 12 42 44 PM (2)" src="https://github.com/user-attachments/assets/9ad95b7a-b3eb-49dd-8d6e-7debc446f6ad" />
 
 #### Fig 9: Area report of case and ifelseif construct
+<img width="1920" height="1200" alt="Screenshot 2026-10-23 110315" src="https://github.com/user-attachments/assets/56f2b4de-90df-4829-81af-934ea24d0dc7" />
 
 #### Fig 10: Power Report of case and ifelseif construct
+<img width="1920" height="1200" alt="Screenshot 2026-10-23 110349" src="https://github.com/user-attachments/assets/350707a5-e53d-494f-9540-b5efc6d991fb" />
 
 #### Fig 11: Timing Report of case and ifelseif construct
+<img width="1600" height="900" alt="WhatsApp Image 2026-11-11 at 12 42 44 PM (4)" src="https://github.com/user-attachments/assets/5bb0d240-422f-45d4-adb6-da007dcca9d0" />
 
 #### Fig 12: Tabulate Area,Power and Timing Report Comparision of ALU using case and ifelseif construct
 
