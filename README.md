@@ -34,7 +34,30 @@ A Blank Document opens up into which the following source code can be typed.
 To verify the Functionality using the Test Bench
 
 #### Source Code – Using Case Statement :
-(Include program here)
+```
+module alu_case (
+    output reg [31:0] y,
+    input  [31:0] a,
+    input  [31:0] b,
+    input  [2:0]  f
+);
+
+always @(*) begin
+    case (f)
+        3'b000: y = a & b;        // AND Operation
+        3'b001: y = a | b;        // OR Operation
+        3'b010: y = ~(a & b);     // NAND Operation
+        3'b011: y = ~(a | b);     // NOR Operation
+        3'b100: y = a ^ b;        // XOR Operation
+        3'b101: y = a + b;        // Addition
+        3'b110: y = a - b;        // Subtraction
+        3'b111: y = a * b;        // Multiplication
+        default: y = 32'bx;
+    endcase
+end
+
+endmodule
+```
 
 Use the Save option or Ctrl+S to save the code, or click on the save option from the top-right corner and close the text file.
 
@@ -42,15 +65,121 @@ Use the Save option or Ctrl+S to save the code, or click on the save option from
 Similarly, create your test bench using gedit <filename_tb>.v to open a new blank document (alu_case_tb.v).
 
 #### Test Bench :
-(Include test bench program here)
+```
+module alu_case_tb;
 
+    reg  [31:0] a;
+    reg  [31:0] b;
+    reg  [2:0]  f;
+    wire [31:0] y;
+
+    alu_case dut (
+        .y(y),
+        .a(a),
+        .b(b),
+        .f(f)
+    );
+
+    initial begin
+        a = 32'h00000000;
+        b = 32'h00110001;
+
+        #10 f = 3'b000;
+        #10 f = 3'b001;
+        #10 f = 3'b010;
+        #10 f = 3'b011;
+        #10 f = 3'b100;
+        #10 f = 3'b101;
+        #10 f = 3'b110;
+        #10 f = 3'b111;
+    end
+
+    initial begin
+        #100 $finish;
+    end
+
+endmodule
+```
 Use the Save option or Ctrl+S to save the code, or click on the save option from the top-right corner and close the text file.
 
 #### Source Code - Using If Statement :
-(Include program here)
+```
+module alu_ifelseif (
+    output reg [31:0] y,
+    input  [31:0] a,
+    input  [31:0] b,
+    input  [2:0]  f
+);
+
+always @(*) begin
+    if (f == 3'b000)
+        y = a & b;          // AND Operation
+
+    else if (f == 3'b001)
+        y = a | b;          // OR Operation
+
+    else if (f == 3'b010)
+        y = ~(a & b);       // NAND Operation
+
+    else if (f == 3'b011)
+        y = ~(a | b);       // NOR Operation
+
+    else if (f == 3'b100)
+        y = a ^ b;          // XOR Operation
+
+    else if (f == 3'b101)
+        y = a + b;          // Addition
+
+    else if (f == 3'b110)
+        y = a - b;          // Subtraction
+
+    else if (f == 3'b111)
+        y = a * b;          // Multiplication
+
+    else
+        y = 32'bx;
+
+end
+
+endmodule
+```
 
 #### Test Bench :
-(Include program here)
+```
+module alu_ifelseif_tb;
+
+    reg  [31:0] a;
+    reg  [31:0] b;
+    reg  [2:0]  f;
+    wire [31:0] y;
+
+    alu_ifelseif dut (
+        .y(y),
+        .a(a),
+        .b(b),
+        .f(f)
+    );
+
+    initial begin
+        a = 32'h00000000;
+        b = 32'h00110001;
+
+        #10 f = 3'b000;
+        #10 f = 3'b001;
+        #10 f = 3'b010;
+        #10 f = 3'b011;
+        #10 f = 3'b100;
+        #10 f = 3'b101;
+        #10 f = 3'b110;
+        #10 f = 3'b111;
+    end
+
+    initial begin
+        #100 $finish;
+    end
+
+endmodule
+```
 
 Functional Simulation for each design
 
@@ -63,6 +192,8 @@ source /cadence/install/cshrc (mention the path of the tools)
 (The path of cshrc could vary depending on the installation destination)
 
 After this, you can see the window like below
+<img width="1920" height="1200" alt="Screenshot 2026-10-16 162402" src="https://github.com/user-attachments/assets/0df79fc6-d44f-455a-9025-6d04a571b46f" />
+
 
 To Launch the Simulation tool
 
@@ -75,6 +206,8 @@ or
 It will invoke the nclaunch window for functional simulation. We can compile, elaborate and simulate it using Multiple Steps.
 
 Setting Multi-step simulation
+<img width="1920" height="1200" alt="Screenshot 2026-10-23 103714" src="https://github.com/user-attachments/assets/689d6046-4d7f-4121-99f8-89988da0b692" />
+
 
 Select Multiple Step and then select “Create cds.lib File” as shown in the figure below
 
@@ -89,6 +222,8 @@ Select “Don’t include any libraries (verilog design)” from “New cds.lib 
 We are simulating a verilog design without using any libraries
 
 Click “OK” in the “nclaunch: Open Design Directory” window, as shown in the figure below
+<img width="1920" height="1200" alt="Screenshot 2026-10-23 104015" src="https://github.com/user-attachments/assets/6ad209aa-308c-42ff-89fe-643f457688e0" />
+
 
 #### Fig 2: Selection of Don’t include any libraries
 An ‘NCLaunch window’ appears as shown in the figure below
@@ -100,6 +235,7 @@ Worklib is the directory where all the compiled codes are stored, while Snapshot
 To perform the function simulation, the following three steps are involved: Compilation, Elaboration and Simulation.
 
 #### Fig 3: Nclaunch Window
+<img width="1920" height="1200" alt="Screenshot 2026-10-23 104204" src="https://github.com/user-attachments/assets/e2c97fbf-5c61-407f-b350-d235d98701d5" />
 
 #### Step 1: Compilation:
 – Process to check the correct Verilog language syntax and usage
