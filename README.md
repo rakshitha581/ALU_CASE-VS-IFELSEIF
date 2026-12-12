@@ -306,6 +306,8 @@ Steps for simulation – Run the simulation command with simulator options
 <img width="1600" height="900" alt="WhatsApp Image 2026-11-11 at 12 42 44 PM (1)" src="https://github.com/user-attachments/assets/2be8b933-41d7-4971-a700-c96b8ef99847" />
 
 #### Fig 7: Simulation Waveform Window
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/6452b548-f424-4e79-a979-8ec648c0d9e5" />
+
 <img width="1600" height="900" alt="WhatsApp Image 2026-11-11 at 12 42 44 PM (3)" src="https://github.com/user-attachments/assets/9829b7f9-4770-42d2-bd13-70d1e3e765f8" />
 
 Synthesis requires three files as follows,
@@ -330,18 +332,29 @@ The Liberty files are present in the library path,
 
 #### Fig 8: Synthesis RTL Schematic using case and ifelseif construct
 <img width="1600" height="900" alt="WhatsApp Image 2026-11-11 at 12 42 44 PM (2)" src="https://github.com/user-attachments/assets/9ad95b7a-b3eb-49dd-8d6e-7debc446f6ad" />
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/e4937e46-1957-4768-8447-93fa7dcb0f96" />
 
 #### Fig 9: Area report of case and ifelseif construct
-<img width="1920" height="1200" alt="Screenshot 2026-10-23 110315" src="https://github.com/user-attachments/assets/56f2b4de-90df-4829-81af-934ea24d0dc7" />
+if:
+<img width="1892" height="562" alt="image" src="https://github.com/user-attachments/assets/33f6100c-adc2-4082-84c7-8b532247fcf2" />
+case:
+<img width="1890" height="617" alt="image" src="https://github.com/user-attachments/assets/3268a810-ecb6-4395-a566-7a328c986dff" />
 
 #### Fig 10: Power Report of case and ifelseif construct
-<img width="1920" height="1200" alt="Screenshot 2026-10-23 110349" src="https://github.com/user-attachments/assets/350707a5-e53d-494f-9540-b5efc6d991fb" />
+if:
+<img width="1895" height="636" alt="image" src="https://github.com/user-attachments/assets/e0815f8b-5f30-43ec-9d14-c962a214e898" />
+
+case:
+<img width="1905" height="567" alt="image" src="https://github.com/user-attachments/assets/97255793-f2be-45e3-8d4a-d753c82687b2" />
 
 #### Fig 11: Timing Report of case and ifelseif construct
-<img width="1600" height="900" alt="WhatsApp Image 2026-11-11 at 12 42 44 PM (4)" src="https://github.com/user-attachments/assets/5bb0d240-422f-45d4-adb6-da007dcca9d0" />
+if:
+<img width="1902" height="837" alt="image" src="https://github.com/user-attachments/assets/4e01e905-9064-4151-911b-58ebd14ab6fc" />
+case:
+<img width="1902" height="927" alt="image" src="https://github.com/user-attachments/assets/a1ef66ef-94d9-4f6b-8b71-e1dc9ca11fd2" />
 
-#### Fig 12: Tabulate Area,Power and Timing Report Comparision of ALU using case and ifelseif construct
+
+
 
 ## Result
-The 32-bit ALU implemented using behavioural case statements and if–elseif constructs was successfully verified under Incisive (ncvlog/ncsim) for all tested vectors. Both implementations were functionally correct and synthesizable. Synthesis using Cadence Genus generated gate-level netlists along with area, timing, and power reports.
-A comparative analysis revealed that the case-statement-based ALU resulted in slightly lower area and better timing performance, while the if–elseif-based ALU exhibited higher logic complexity and marginally increased delay due to sequential decision evaluation. Both designs, however, produced identical functional outputs.
+The 32-bit ALU implemented using behavioural case statements and if–elseif constructs was successfully verified under Cadence Incisive (ncvlog/ncsim) for all tested input vectors. Both implementations were functionally correct and synthesizable. Synthesis using Cadence Genus generated gate-level netlists along with area, timing, and power reports. A comparative analysis showed that both implementations produced identical functional outputs and the same area, power, and timing values. This indicates that the synthesis tool optimized both behavioural descriptions into equivalent hardware structures. Therefore, both implementations demonstrated similar hardware performance and efficiency.
